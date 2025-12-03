@@ -49,6 +49,14 @@ class NissanLeafBattery : public CanBattery {
   static constexpr const char* Name = "Nissan LEAF battery";
 
  private:
+  
+ // ---- NEW: cache das temperaturas individuais em décimos de °C e contagem detectada ----
+  int16_t leaf_temp_sensors_dC_[4] = {INT16_MIN, INT16_MIN, INT16_MIN, INT16_MIN}; // INT16_MIN = não definido
+  uint8_t leaf_temp_sensor_count_ = 0; // 3 ou 4 (conforme o pack)
+
+  // Publicação MQTT (helper)
+  void publish_leaf_temps_mqtt_();
+  
   static const int MAX_PACK_VOLTAGE_DV = 4040;  //5000 = 500.0V
   static const int MIN_PACK_VOLTAGE_DV = 2600;
   static const int MAX_CELL_DEVIATION_MV = 150;

@@ -609,6 +609,9 @@ typedef struct {
   /** uint32_t */
   /** Solution for crypto challenge, LSBs */
   uint32_t SolvedChallengeLSB = 0;
+  // ---- NEW: temperaturas individuais do pack (décimos de °C) ----
+  int16_t temperature_sensors_dC[4] = {0, 0, 0, 0};  // INT16_MIN para "inválido" (se preferir)
+  uint8_t temperature_sensor_count = 0;              // 3 ou 4
 
 } DATALAYER_INFO_NISSAN_LEAF;
 

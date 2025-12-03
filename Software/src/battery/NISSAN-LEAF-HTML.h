@@ -56,7 +56,18 @@ class NissanLeafHtmlRenderer : public BatteryHtmlRenderer {
     content += "<h4>SolvedChallenge: " + String(datalayer_extended.nissanleaf.SolvedChallengeMSB) +
                String(datalayer_extended.nissanleaf.SolvedChallengeLSB) + "</h4>";
     content += "<h4>Challenge failed: " + String(datalayer_extended.nissanleaf.challengeFailed) + "</h4>";
+    content += "<h4>Temperature sensors (" 
+            + String(datalayer_extended.nissanleaf.temperature_sensor_count) 
+            + ")</h4>";
 
+    for (uint8_t i = 0; i < 4; ++i) {
+      int16_t dC = datalayer_extended.nissanleaf.temperature_sensors_dC[i];
+      if (dC == INT16_MIN) continue;
+      char buf[32];
+      float c = dC / 10.0f;
+      snprintf(buf, sizeof(buf), "Sensor %u: %.1f &deg;C", (unsigned)(i + 1), c);
+      content += String("<h4>") + String(buf) + String("</h4>");
+    }
     return content;
   }
 };

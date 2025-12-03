@@ -8,6 +8,7 @@
 #include "../../battery/BATTERIES.h"
 #include "../../communication/contactorcontrol/comm_contactorcontrol.h"
 #include "../../datalayer/datalayer.h"
+#include "../../datalayer/datalayer_extended.h"
 #include "../../lib/bblanchon-ArduinoJson/ArduinoJson.h"
 #include "../utils/events.h"
 #include "../utils/timer.h"
@@ -269,6 +270,11 @@ static bool publish_common_info(void) {
       set_battery_attributes(doc, datalayer.battery, "", battery->supports_charged_energy());
     }
 
+    // ---- NEW: publicar todas as temperaturas do Leaf no mesmo documento "info" ----
+    const uint8_t n = datalayer_extended.nissanleaf.temperature_sensor_count;
+    doc["temperature_sensor_count"] = n;  
+    // ---- /NEW ----
+
     if (battery2) {
       //only publish these values if BMS is active and we are comunication  with the battery (can send CAN messages to the battery)
       if (datalayer.battery2.status.CAN_battery_still_alive && allowed_to_send_CAN && millis() > BOOTUP_TIME) {
@@ -347,6 +353,13 @@ static bool publish_cell_voltages(void) {
     JsonArray cell_voltages = doc["cell_voltages"].to<JsonArray>();
     for (size_t i = 0; i < datalayer.battery.info.number_of_cells; ++i) {
       cell_voltages.add(((float)datalayer.battery.status.cell_voltages_mV[i]) / 1000.0);
+    }
+
+    JsonArray temps = doc["temperature_sensors"].to<JsonArray>();
+    for (uint8_t i = 0; i < 4; ++i) {
+      int16_t dC = datalayer_extended.nissanleaf.temperature_sensors_dC[i];
+      if (dC == INT16_MIN) continue;           // inválido/não usado
+      temps.add(((float)dC) / 10.0f);          // publica em °C
     }
 
     serializeJson(doc, mqtt_msg, sizeof(mqtt_msg));
