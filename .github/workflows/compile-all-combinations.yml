@@ -94,7 +94,7 @@ jobs:
     steps:
       # First we clone the repo using the `checkout` action.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       
       # Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
       - name: Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
@@ -179,7 +179,7 @@ jobs:
     steps:
       # First we clone the repo using the `checkout` action.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       
       # Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
       - name: Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
@@ -267,7 +267,7 @@ jobs:
     steps:
       # First we clone the repo using the `checkout` action.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       
       # Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
       - name: Copy USER_SECRETS.TEMPLATE.h to USER_SECRETS.h
